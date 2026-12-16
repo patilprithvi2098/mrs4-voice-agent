@@ -1,0 +1,24 @@
+{
+  "name": "transfer_to_human",
+  "key": "transfer_call",
+  "description": "Use this when the caller asks for a human or a person, is angry or upset, disputes something, or after a system error when the caller wants help now. Not for medical emergencies: those get told to call 112.",
+  "pre_call_message": "Please stay on the line. I am connecting you to a colleague now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"
+  }
+}

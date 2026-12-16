@@ -1,0 +1,20 @@
+{
+  "name": "list_doctors",
+  "description": "Use this when the caller does not know which doctor to see, describes a problem instead of a doctor, or asks which doctors work here.",
+  "pre_call_message": "Let me check our doctors.",
+  "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/clinic/doctors",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "get_slots",
+  "description": "Use this when the caller wants an appointment and you know the doctor (name or speciality) and the date. It returns the free times. Never offer a time that this tool did not return.",
+  "pre_call_message": "Let me check the free times for you.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "doctor": {
+        "type": "string",
+        "description": "Doctor name or speciality as the caller said it, for example mehta or skin."
+      },
+      "date": {
+        "type": "string",
+        "description": "Date in YYYY-MM-DD, for example 2026-12-17."
+      }
+    },
+    "required": [
+      "doctor",
+      "date"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "doctor": "%(doctor)s",
+      "date": "%(date)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/clinic/slots",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

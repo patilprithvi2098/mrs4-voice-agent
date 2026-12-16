@@ -1,0 +1,30 @@
+{
+  "name": "cancel_appointment",
+  "description": "Use this only after you read back the appointment (doctor, date, time) and the caller said a clear yes. Call it once per request; never retry it.",
+  "pre_call_message": "I am cancelling that appointment now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "appointment_id": {
+        "type": "string",
+        "description": "Appointment id from get_patient, for example APT-2001."
+      }
+    },
+    "required": [
+      "appointment_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "appointment_id": "%(appointment_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/clinic/appointments/cancel",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

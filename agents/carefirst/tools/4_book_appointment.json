@@ -1,0 +1,48 @@
+{
+  "name": "book_appointment",
+  "description": "Use this only after you read back the doctor, date and time and the caller said a clear yes. Maybe, okay I think, or silence is not a yes. Call it once per request; never retry it.",
+  "pre_call_message": "I am booking that for you now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Patient's 10-digit mobile number."
+      },
+      "doctor": {
+        "type": "string",
+        "description": "Doctor name or id from get_slots."
+      },
+      "date": {
+        "type": "string",
+        "description": "Date in YYYY-MM-DD."
+      },
+      "time": {
+        "type": "string",
+        "description": "Time in HH:MM 24-hour, exactly as get_slots returned it."
+      }
+    },
+    "required": [
+      "phone",
+      "doctor",
+      "date",
+      "time"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s",
+      "doctor": "%(doctor)s",
+      "date": "%(date)s",
+      "time": "%(time)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/clinic/appointments",
+    "api_token": "Bearer ${SANDBOX_KEY}",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
