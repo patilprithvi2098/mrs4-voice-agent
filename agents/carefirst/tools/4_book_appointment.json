@@ -1,7 +1,11 @@
 {
   "name": "book_appointment",
   "description": "Use this only after you read back the doctor, date and time and the caller said a clear yes. Maybe, okay I think, or silence is not a yes. Call it once per request; never retry it.",
-  "pre_call_message": "I am booking that for you now.",
+  "pre_call_message": {
+    "en": "I am booking that for you now.",
+    "hi": "मैं अभी आपकी अपॉइंटमेंट बुक कर रही हूँ।",
+    "kn": "ನಾನು ಈಗ ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {

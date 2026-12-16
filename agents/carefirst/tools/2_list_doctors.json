@@ -1,7 +1,11 @@
 {
   "name": "list_doctors",
   "description": "Use this when the caller does not know which doctor to see, describes a problem instead of a doctor, or asks which doctors work here.",
-  "pre_call_message": "Let me check our doctors.",
+  "pre_call_message": {
+    "en": "Let me check our doctors.",
+    "hi": "मैं हमारे डॉक्टरों की जानकारी देख रही हूँ।",
+    "kn": "ನಮ್ಮ ವೈದ್ಯರ ಮಾಹಿತಿಯನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {},

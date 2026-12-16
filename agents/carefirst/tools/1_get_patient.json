@@ -1,7 +1,11 @@
 {
   "name": "get_patient",
   "description": "Use this first, as soon as the caller has said their 10-digit mobile number. It finds the patient and any upcoming appointments. Always call it before booking or cancelling.",
-  "pre_call_message": "Thank you. One moment while I find your record.",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I find your record.",
+    "hi": "धन्यवाद। एक पल, मैं आपका रिकॉर्ड ढूँढ रही हूँ।",
+    "kn": "ಧನ್ಯವಾದಗಳು. ಒಂದು ಕ್ಷಣ, ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {

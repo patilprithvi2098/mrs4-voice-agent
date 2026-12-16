@@ -1,7 +1,11 @@
 {
   "name": "get_slots",
   "description": "Use this when the caller wants an appointment and you know the doctor (name or speciality) and the date. It returns the free times. Never offer a time that this tool did not return.",
-  "pre_call_message": "Let me check the free times for you.",
+  "pre_call_message": {
+    "en": "Let me check the free times for you.",
+    "hi": "मैं आपके लिए खाली समय देख रही हूँ।",
+    "kn": "ನಿಮಗಾಗಿ ಖಾಲಿ ಸಮಯವನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {

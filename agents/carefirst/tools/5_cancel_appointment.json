@@ -1,7 +1,11 @@
 {
   "name": "cancel_appointment",
   "description": "Use this only after you read back the appointment (doctor, date, time) and the caller said a clear yes. Call it once per request; never retry it.",
-  "pre_call_message": "I am cancelling that appointment now.",
+  "pre_call_message": {
+    "en": "I am cancelling that appointment now.",
+    "hi": "मैं अभी वह अपॉइंटमेंट रद्द कर रही हूँ।",
+    "kn": "ನಾನು ಈಗ ಆ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ರದ್ದು ಮಾಡುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {

@@ -67,7 +67,12 @@ def build(name):
         params[t["name"]] = value
     task = cfg["agent_config"]["tasks"][0]
     task["tools_config"]["api_tools"] = {"tools": tools, "tools_params": params} if tools else None
-    cfg["agent_prompts"] = {"task_1": {"system_prompt": fill((d / "prompt.md").read_text())}}
+    prompt = fill((d / "prompt.md").read_text())
+    cfg["agent_prompts"] = {"task_1": {"system_prompt": prompt}}
+    # Each language's prompt = the shared rules + lang/<code>.md, so safety rules live in one file.
+    for code, lang in (task["tools_config"].get("multilingual_config") or {}).get("languages", {}).items():
+        extra = d / "lang" / f"{code}.md"
+        lang["system_prompt"] = prompt + (fill(extra.read_text()) if extra.exists() else "")
     return cfg
 
 

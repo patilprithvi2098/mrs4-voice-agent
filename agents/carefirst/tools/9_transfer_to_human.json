@@ -2,7 +2,11 @@
   "name": "transfer_to_human",
   "key": "transfer_call",
   "description": "Use this when the caller asks for a human or a person, is angry or upset, disputes something, has a medical emergency (after telling them to call 112), or a system error blocks them and they want help now.",
-  "pre_call_message": "Please stay on the line. I am connecting you to a colleague now.",
+  "pre_call_message": {
+    "en": "Please stay on the line. I am connecting you to a colleague now.",
+    "hi": "कृपया लाइन पर बने रहिए। मैं आपको अपने सहयोगी से जोड़ रही हूँ।",
+    "kn": "ದಯವಿಟ್ಟು ಲೈನ್‌ನಲ್ಲಿ ಇರಿ. ನಿಮ್ಮನ್ನು ನಮ್ಮ ಸಹೋದ್ಯೋಗಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದೇನೆ."
+  },
   "parameters": {
     "type": "object",
     "properties": {

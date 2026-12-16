@@ -31,6 +31,7 @@ Almost everyone reaches ~90 %. The rest is decided by **logic, efficiency and no
 
 ## How we build (decided 16 Dec)
 - Run the `mesa-ai-framework` skill on the day. No front end.
+- Multilingual (domain A needs it): see `agents/carefirst/config.json` multilingual_config + `lang/*.md`; copy as-is.
 - Create/update the agent with **`python3 agent.py`** (Bolna REST API), not by clicking. Chrome (Claude in Chrome) only for login, Chat-with-agent tests, Call History.
 - One folder per agent in `agents/<name>/`: `config.json`, `prompt.md`, `tools/*.json`. Copy `agents/carefirst/` and swap the domain.
 - Tool files use the exact dashboard "Write manually" shape, so they also paste into the UI if the API fails.
