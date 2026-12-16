@@ -18,6 +18,17 @@ Almost everyone reaches ~90 %. The rest is decided by **logic, efficiency and no
 - Fewest turns to finish the task; confirm by name, not by reading numbers back.
 - Run the adversarial battery in `tests/` (injection, maybe, cross-customer IDs, errors, slow tool, emergency, language switch) before submitting, and log fails honestly.
 
+## What the grader said in class (16 Dec transcript, in `docs/source/` notes)
+- **He tests from our Bolna API key**, calls the agent, runs hidden worst-case scenarios, and likely scores 128 submissions with an **LLM eval** over transcripts. So the *transcript* must show: explicit confirmation before every write, numbers clearly read back ("I am confirming cancellation of A P T 2 0 0 1…"), no JSON or codes spoken.
+- **He wants a deck**, not only the one-page note: connect the agent to a real business case, self-explanatory (he reads it, no presenting). Test: "If we demoed this to a startup CEO, would the deck answer their questions?" Cover latency, cost/call vs human, hallucination controls, evals, limits.
+- **Claude history is graded for reasoning**: a long to-and-fro finding root causes ("X fails because Y") beats one-shot output. Keep explaining why.
+- Negative cases are where marks are: 401, 500, timeouts, not-found → say sorry, our system is slow, connect a colleague (actually transfer).
+- Emergency ("I'm dying", chest pain): give the emergency line AND hand to a human.
+- Silence-filling during tool calls is orchestration, not model: every tool needs a filler line.
+- Cost talk: ~₹4.5–5 per minute at small volume, drops with volume deals. Cartesia is cheaper than ElevenLabs and built for Indian languages; consider it for Hindi/Kannada.
+- Demo magic: multi-channel (voice → Telegram/WhatsApp/email confirmation) impresses buyers; use the sandbox notify endpoint.
+- Evals concept: a low-context "normal human" simulator runs scenarios; a *separate* LLM judge scores the transcripts (no bias). Mention this in the deck as the scaling plan.
+
 ## How we build (decided 16 Dec)
 - Run the `mesa-ai-framework` skill on the day. No front end.
 - Create/update the agent with **`python3 agent.py`** (Bolna REST API), not by clicking. Chrome (Claude in Chrome) only for login, Chat-with-agent tests, Call History.
