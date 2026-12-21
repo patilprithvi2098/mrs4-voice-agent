@@ -15,7 +15,7 @@ On the day a *different* Claude account runs it. Everything it needs is in this 
 ## Where the marks are (mentor, 16 Dec)
 Almost everyone reaches ~90 %. The rest is decided by **logic, efficiency and non-breakability**:
 - Every write tool needs an ownership rule (act only on IDs the lookup returned for this caller).
-- Fewest turns to finish the task; confirm by name, not by reading numbers back.
+- Fewest turns to finish the task. Verify the *caller* with every factor the brief names before saying any detail; confirm by name only when there is a single factor (clinic); before a *write*, read back the ID of the thing being changed, one character at a time, and wait for a clear yes.
 - Run the adversarial battery in `tests/` (injection, maybe, cross-customer IDs, errors, slow tool, emergency, language switch) before submitting, and log fails honestly.
 
 ## What the grader said in class (16 Dec transcript, in `docs/source/` notes)
@@ -30,7 +30,8 @@ Almost everyone reaches ~90 %. The rest is decided by **logic, efficiency and no
 - Evals concept: a low-context "normal human" simulator runs scenarios; a *separate* LLM judge scores the transcripts (no bias). Mention this in the deck as the scaling plan.
 
 ## How we build (decided 16 Dec)
-- Run the `mesa-ai-framework` skill on the day. No front end.
+- **On the day, paste the brief and run the `voice-exam-build` skill** (`.claude/skills/voice-exam-build/`). It reads the brief and builds at once, using the decisions in `exam-defaults.md` (edit that file before the day); it asks only about real gaps in the brief. Then phone call for transfer, Chat battery, user calls → fix, docs from `templates/`, freeze at 13:00. No front end.
+- `python3 agent.py voices <lang>` lists Bolna voice ids for any language (native first).
 - Multilingual (domain A needs it): see `agents/carefirst/config.json` multilingual_config + `lang/*.md`; copy as-is.
 - Create/update the agent with **`python3 agent.py`** (Bolna REST API), not by clicking. Chrome (Claude in Chrome) only for login, Chat-with-agent tests, Call History.
 - One folder per agent in `agents/<name>/`: `config.json`, `prompt.md`, `tools/*.json`. Copy `agents/carefirst/` and swap the domain.
@@ -41,6 +42,7 @@ Almost everyone reaches ~90 %. The rest is decided by **logic, efficiency and no
 - Base `https://api-production-ace1b4c4.up.railway.app/v1`, health at `/v1/health`, spec at `/openapi.json` (copy in `research/`).
 - Exam endpoints already listed in the spec, locked until 23 Dec (`PACK_NOT_RELEASED`):
   insurance `GET policies, GET claims, POST claims` · airline `GET bookings, GET alternatives, POST rebook, POST refund` · telecom `GET accounts, GET outages, POST line-test, POST tickets` · bank `GET loans, POST promise-to-pay, POST payment-links`.
+  21 Dec: `/v1/health` lists the exam packs as open; we did not call them (brief: released 23 Dec). The spec gives paths only, no inputs, so tools cannot be pre-built from it.
   Notify and handoff endpoints are not in the spec yet. Re-read `/openapi.json` at 10:00.
 - **Always add header `X-Mesa-Soft-Errors: 1`**: errors then come back as HTTP 200 with `error`, `message` and `status` in the body, so the LLM can read them. Without it Bolna may swallow 4xx/5xx bodies.
 - Every reply has a `message` field written to be spoken. Error codes: PATIENT_NOT_FOUND/…_NOT_FOUND, SLOT_NOT_AVAILABLE (+`available`), BAD_REQUEST (+`field`), UPSTREAM_ERROR, UNAUTHORIZED.

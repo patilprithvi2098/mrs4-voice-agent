@@ -8,6 +8,7 @@ Usage (from this folder):
   python3 agent.py call   carefirst +91XXXXXXXXXX   # agent rings this phone
   python3 agent.py calls  carefirst           # recent calls: id, status, seconds, cost
   python3 agent.py latency <execution_id> [...]     # per-hop latency, median and worst, tool times
+  python3 agent.py voices kn [cartesia] [sonic-3.6]  # voice ids for a language (native speakers first)
 
 Secrets come from .env (BOLNA_API_KEY, SANDBOX_KEY, TRANSFER_NUMBER) and replace ${NAME} in the files.
 Standard library only: nothing to install.
@@ -119,8 +120,24 @@ def main(argv):
                   "cost:", e.get("total_cost"), e.get("termination_reason"), (e.get("created_at") or "")[:19])
     elif cmd == "latency":
         latency(args)
+    elif cmd == "voices":
+        voices(*args)
     else:
         sys.exit(__doc__)
+
+
+def voices(lang, provider="cartesia", model=None):
+    """Voices Bolna offers for a language; native speakers first. Copy voice_id into config.json."""
+    res = api("GET", f"/api/v1/voice-config/tts?language={lang}")
+    p = next((p for p in res["providers"] if p["slug"] == provider), None) or sys.exit(
+        f"{provider} has no {lang}. Providers: " + ", ".join(p["slug"] for p in res["providers"] if p["models"]))
+    ms = [m for m in p["models"] if m.get("is_supported") and not m.get("is_deprecated")]
+    m = next((m for m in ms if m["model_id"] == model), None) if model else max(ms, key=lambda m: m["model_id"])
+    m or sys.exit(f"Models for {provider}: " + ", ".join(m["model_id"] for m in ms))
+    items = api("GET", f"/api/v1/voice-config/tts/voices?language={lang}&provider_id={p['id']}&model_id={m['id']}&page_size=100")["items"]
+    print(f"{provider} {m['model_id']} for {lang}: {len(items)} voices (native first)")
+    for v in sorted(items, key=lambda v: not v.get("is_native")):
+        print(f"  {'native ' if v.get('is_native') else '       '}{v.get('gender') or '':7} {v['voice_id']}  {v['name']}")
 
 
 HOPS = ["asr_end_to_user_end_ms", "llm_start_to_asr_end_ms", "tts_start_to_llm_start_ms", "agent_speech_to_tts_start_ms"]

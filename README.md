@@ -52,6 +52,6 @@ Chat (logic batch): 15 scenarios, 12 PASS first run, 14 after fixes. Voice: 2 we
 
 ## Honest limits
 - Transfer Call and the slow-tool filler are not yet verified on a voice call.
-- Voice is English-only (Hindi works in Chat; voice needs per-language STT/TTS).
+- Hindi and Kannada are set up with their own STT and voices, but tested only in Chat, not yet on a voice call.
 - gpt-4.1-mini retires on Bolna on 31 Dec 2026.
 - Book/cancel are not idempotent, so the agent never retries a write.
