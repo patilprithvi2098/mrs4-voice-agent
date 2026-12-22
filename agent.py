@@ -10,7 +10,7 @@ Usage (from this folder):
   python3 agent.py latency <execution_id> [...]     # per-hop latency, median and worst, tool times
   python3 agent.py voices kn [cartesia] [sonic-3.6]  # voice ids for a language (native speakers first)
 
-Secrets come from .env (BOLNA_API_KEY, SANDBOX_KEY, TRANSFER_NUMBER) and replace ${NAME} in the files.
+Secrets come from .env and replace ${NAME} in the files. BOLNA_API_KEY is required; add any others your tools use.
 Standard library only: nothing to install.
 """
 import json, os, re, statistics, sys, urllib.error, urllib.request
@@ -32,6 +32,7 @@ def load_env():
 
 
 ENV = load_env()
+SECRETS_USED = set()
 
 
 def fill(text):
@@ -39,6 +40,7 @@ def fill(text):
     def sub(m):
         if m[1] not in ENV:
             sys.exit(f"Missing {m[1]} in .env")
+        SECRETS_USED.add(m[1])
         return ENV[m[1]]
     return re.sub(r"\$\{([A-Z_]+)\}", sub, text)
 
@@ -79,8 +81,9 @@ def build(name):
 
 def masked(obj):
     s = json.dumps(obj, indent=2, ensure_ascii=False)
-    for k in ("BOLNA_API_KEY", "SANDBOX_KEY", "TRANSFER_NUMBER"):
-        if ENV.get(k):
+    # Hide every value the files pull in through ${NAME}, not just a fixed list.
+    for k in SECRETS_USED:
+        if ENV[k]:
             s = s.replace(ENV[k], f"<{k}>")
     return s
 

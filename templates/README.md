@@ -1,11 +1,11 @@
 # {{CLIENT}} voice agent (Bolna)
 
 {{ONE_SENTENCE: who calls, what the agent finishes without a human}}.
-Built on 23 Dec 2026 for MRS #4 (domain {{DOMAIN}}), from the repo and script rehearsed on 16 Dec.
+Built {{DATE}}. Domain: {{DOMAIN}}.
 
 - **Agent ID:** `{{AGENT_ID}}` · **Web call:** {{WEB_CALL_LINK}}
 - **Languages:** English{{, + LANGUAGES}} (Bolna multilingual: STT, voice and prompt switch together)
-- **Stack:** Bolna (cascaded) · Deepgram nova-3 / Sarvam saaras:v4 STT · gpt-4.1-mini (temp 0.2) · ElevenLabs v4 turbo / Cartesia sonic-3.6 TTS · Mesa Sandbox API
+- **Stack:** Bolna (cascaded) · Deepgram nova-3 / Sarvam saaras:v4 STT · gpt-4.1-mini (temp 0.2) · ElevenLabs v4 turbo / Cartesia sonic-3.6 TTS · {{API}}
 
 ## Components map
 ```mermaid
@@ -15,7 +15,7 @@ flowchart LR
     STT --> LLM[LLM: gpt-4.1-mini<br/>prompt.md + lang/*.md]
     LLM --> TTS[TTS per language]
     TTS --> Tel
-    LLM -- "custom functions<br/>(filler line while waiting)" --> API[(Mesa Sandbox<br/>{{DOMAIN}} API)]
+    LLM -- "custom functions<br/>(filler line while waiting)" --> API[({{API}}<br/>{{DOMAIN}} API)]
     API -- "JSON + spoken 'message'<br/>errors as soft 200" --> LLM
     LLM -- notify --> Msg[[{{Telegram / email}}]]
     LLM -- transfer_call --> Human((Human agent<br/>phone))
@@ -47,5 +47,4 @@ Latency over {{N}} turns: reply delay median {{MEDIAN}} ms, worst {{WORST}} ms. 
 
 ## Honest limits
 - {{what still fails and the next fix}}
-- The sandbox is stateless: a write never shows in a later lookup.
 - gpt-4.1-mini retires on Bolna on 31 Dec 2026: move model and re-run the tests.

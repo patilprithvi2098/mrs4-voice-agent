@@ -5,3 +5,6 @@ research/*.md
 research/*.txt
 research/*.yml
 docs/source/
+my-setup.md
+agents/*/agent_id.txt
+exports/

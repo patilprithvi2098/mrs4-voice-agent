@@ -1,57 +1,39 @@
-# CareFirst Clinic voice agent (Bolna)
+# Voice agent builder for Bolna
 
-An inbound voice agent for a clinic front desk. It finds the patient by mobile number, offers only real free slots, books or cancels after a clear "yes", handles API errors without going silent, sends emergencies to 112 and transfers to a human on request.
-Practice build for MRS #4 (16 Dec 2026). The same repo and script are reused for the exam domain on 23 Dec.
+Paste a brief, and Claude Code builds you a working phone agent on [Bolna](https://bolna.ai): it asks what is missing, builds, tests, listens to your feedback after each call, and fixes. Any business, any language Bolna supports.
 
-- **Agent ID:** `f3077eef-974c-464e-95c2-811eac6d3a42`
-- **Stack:** Bolna (cascaded) · Deepgram nova-3 STT · gpt-4.1-mini (temperature 0.2) · ElevenLabs v4 turbo TTS · Mesa Sandbox API
+## Start (about 5 minutes)
+You need [Claude Code](https://claude.com/claude-code), Python 3, and a Bolna account with some credit.
 
-## Components map
+1. Clone this repo and open the folder in Claude Code.
+2. `cp .env.example .env`, then fill in your own keys. This file is never uploaded.
+3. `python3 agent.py check` to confirm the key works.
+4. Paste your brief and type `/voice-agent-build`.
 
-```mermaid
-flowchart LR
-    Caller((Patient)) -- voice --> Tel[Telephony / WebRTC]
-    Tel --> STT[STT: Deepgram nova-3<br/>endpointing 500 ms]
-    STT --> LLM[LLM: gpt-4.1-mini<br/>prompt.md + guardrails]
-    LLM --> TTS[TTS: ElevenLabs v4 turbo]
-    TTS --> Tel
-    LLM -- "custom functions<br/>(filler line while waiting)" --> API[(Mesa Sandbox<br/>clinic API)]
-    API -- "JSON + spoken 'message'<br/>errors as soft 200" --> LLM
-    LLM -- transfer_call --> Human((Clinic staff<br/>phone))
-    Repo[agents/carefirst/*<br/>agent.py] -- "POST/PUT /v2/agent" --> Bolna[[Bolna orchestration]]
-    Bolna -.runs.- STT & LLM & TTS
-```
+The first run asks which languages you speak, your country, your deadline and where messages should go. Your answers are saved in `my-setup.md`, which stays on your computer.
 
-| Tool | Method and path | Filler line | Failure handling |
-|------|-----------------|-------------|------------------|
-| get_patient | GET /clinic/patients | "One moment while I find your record." | NOT_FOUND: ask once more, then call back |
-| list_doctors | GET /clinic/doctors | "Let me check our doctors." | UPSTREAM_ERROR: one retry, then colleague |
-| get_slots | GET /clinic/slots | "Let me check the free times for you." | Offers only returned times |
-| book_appointment | POST /clinic/appointments | "I am booking that for you now." | Clear yes first; never retried; SLOT_NOT_AVAILABLE → offer `available` |
-| cancel_appointment | POST /clinic/appointments/cancel | "I am cancelling that appointment now." | Clear yes first; only IDs get_patient returned; never retried |
-| transfer_to_human | Bolna Transfer Call | "Please stay on the line…" | Human asked, angry, or system down |
+## What happens
+1. **Understand:** Claude says the brief back to you and asks only about gaps, including an extra language if the brief needs one.
+2. **Build:** it copies the example agent, changes the tools, script and languages, and puts it live on Bolna.
+3. **Test:** it runs up to 19 checks, including wrong identity, system errors, "maybe" instead of yes, and attempts to trick the agent.
+4. **Your calls:** you call it, say what sounded wrong, and it fixes that. Repeat until you are happy.
+5. **Hand over:** README, one-page note, slide outline and a check of every line of the brief.
 
-## Setup (5 minutes)
-1. `cp .env.example .env` and fill `BOLNA_API_KEY` (Bolna → Developers → API keys), `SANDBOX_KEY`, `TRANSFER_NUMBER`.
-2. `python3 agent.py check` — key works, shows wallet.
-3. `python3 agent.py deploy carefirst` — creates the agent (or updates it).
-4. Test in Bolna → agent → Chat with agent / Web Call.
-5. `python3 agent.py calls carefirst` then `python3 agent.py latency <id>` — per-hop latency.
+You do three things yourself: sign in to Bolna, make the test calls, and approve anything that goes public. Calls and tests use your Bolna credit.
 
-No dependencies: Python 3 standard library only. Secrets stay in `.env` (git-ignored); files use `${NAME}` placeholders.
+## What is inside
+| Path | What it is |
+|------|------------|
+| `.claude/skills/voice-agent-build/` | The skill and its test list |
+| `agent.py` | Create, update, call and measure agents. No installs needed. |
+| `agents/carefirst/` | A complete example: a clinic front desk in English, Hindi and Kannada ([details](agents/carefirst/README.md)) |
+| `setup.example.md` | The questions the skill asks you |
+| `templates/` | Blank README, one-page note, slides and test log |
+| `LESSONS.md`, `docs/` | What broke and why; how to read delay and cost; an example design pitch |
 
-## Files
-- `agents/carefirst/prompt.md` — the system prompt (role, flow, tool rules, error codes, safety).
-- `agents/carefirst/tools/*.json` — one file per tool, in the dashboard's "Write manually" format.
-- `agents/carefirst/config.json` — models, voice, transcriber, call settings.
-- `tests/carefirst-run1-chat.md` — test log with pass/fail and fixes.
-- `LESSONS.md` — what broke and why. `docs/advanced-notes.md` — latency, cost, evals explained with our data.
-
-## Results so far
-Chat (logic batch): 15 scenarios, 12 PASS first run, 14 after fixes. Voice: 2 web calls; reply delay median 1.5–2.6 s, worst 4.2–4.8 s (LLM ~0.8 s steady; worst cases from noise and mid-number pauses). Cost ≈ $0.11/min.
-
-## Honest limits
-- Transfer Call and the slow-tool filler are not yet verified on a voice call.
-- Hindi and Kannada are set up with their own STT and voices, but tested only in Chat, not yet on a voice call.
-- gpt-4.1-mini retires on Bolna on 31 Dec 2026.
-- Book/cancel are not idempotent, so the agent never retries a write.
+## Limits
+- The example calls a practice API that needs its own key. For your own agent, use your own API.
+- Transfer to a human works only on a real phone call, not in Chat.
+- The example has been tested in Chat and on two web calls. Transfer and the Hindi and Kannada voices are not yet proven on a call.
+- The example uses gpt-4.1-mini, which Bolna retires on 31 Dec 2026. Pick a current model after that.
+- Check the call-recording, consent and data rules for your country before calling real customers.

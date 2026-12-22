@@ -1,6 +1,6 @@
 # Advanced notes: read one call like an FDE / AI PM
 
-Use our own data. Source: web call `6666641b` (16 Dec, noisy class), from `python3 agent.py latency <id>`.
+Use our own data. Source: web call `6666641b` (16 Dec, noisy room), from `python3 agent.py latency <id>`.
 
 ## 1. Where the time goes in one turn
 Reply delay = endpointing + STT final + LLM + TTS first audio + network.
@@ -15,7 +15,7 @@ Reply delay = endpointing + STT final + LLM + TTS first audio + network.
 The LLM is our steady cost. The worst case came from noise, not the model. In a defence, say both numbers and name the biggest hop.
 
 ## 2. Why the noisy call broke (barge-in mechanics)
-VAD (voice activity detection) cannot tell the caller from the instructor. The STT wrote his lecture as caller speech, so:
+VAD (voice activity detection) cannot tell the caller from someone else talking. The STT wrote the background talk as caller speech, so:
 - barge-in fired (`interrupted: true` on 5 user turns), and the agent stopped mid-sentence ("Please provide your full…");
 - endpointing never saw silence, so one turn waited 4 s;
 - the LLM got junk ("ten gig", "one zero zero…" instead of "nine zero…"), so no tool ran.
@@ -32,7 +32,7 @@ The LLM cost grows every turn because the whole prompt + history is resent. Shor
 - Ownership rule on writes: cancel only IDs the lookup returned (test 17).
 - Low temperature (0.2) so the same input gives the same words.
 
-## 5. Evals: two batches (mentor's advice)
+## 5. Evals: two batches
 1. **Logic batch (text, cheap, many):** flows, errors, injection, ownership, "maybe", off-topic, emergency. Run in Chat after every prompt change (a regression suite).
 2. **Voice batch (manual, few):** numbers spoken with pauses, names, interruption, language switch, slow tool and dead air, noise.
 Report a pass rate per batch and the fails with their fix.
